@@ -66,6 +66,15 @@ A class representing the response from the /diseases endpoint
 
 
 ##### InterventionResult
+A single result from the /interventions endpoint
+
+|member|type|description|
+|------|----|-----------|
+|name|string|Label of the intervention|
+|codes|string[]|One or more thesaurus concept IDs|
+|synonyms|string[]|Zero or more alternate names for this intervention|
+|category|string|The "bucket" this intervention fits into (Agent, Agent Category, or Other)|
+|type|string|The intervention_type for this intervention as coded on the trial.|
 
 ##### InterventionResults
 A class representing the response from the /interventions endpoint
