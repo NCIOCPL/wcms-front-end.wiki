@@ -29,11 +29,51 @@ This is a static class that acts as a ClinicalTrialsService locator and is used 
 
 #### Models
 ##### TermResult
+A single result from the /terms endpoint
+
+|member|type|description|
+|------|----|-----------|
+|termKey|string|The unique key of this term|
+|term|string|The label of the term|
+|count|number|The number of occurrences of this term in the trial data|
+|codes|string[]|This is (somewhat) obsolete as terms that had codes that we want have been moved to other endpoints|
+ 
 ##### TermResults
+A class representing the response from the /terms endpoint
+
+|member|type|description|
+|------|----|-----------|
+|total|number|The total number of results available from the API for the query. (not all will be returned)|
+|terms|TermResult[]|The results of the query.|
+
 ##### DiseaseResult
+A single menu item result from the /diseases endpoint
+
+|member|type|description|
+|------|----|-----------|
+|name|string|Label of the menu item|
+|codes|string[]|One or more thesaurus concept IDs|
+|parentDiseaseID|string|The parent menu item of this concept|
+|menu|string|The menu this item belongs to (Technically, this can be more than one...)|
+
 ##### DiseaseResults
+A class representing the response from the /diseases endpoint
+
+|member|type|description|
+|------|----|-----------|
+|total|number|The total number of results available from the API for the query. (currently not available)|
+|terms|DiseaseResult[]|The results of the query.|
+
+
 ##### InterventionResult
+
 ##### InterventionResults
+A class representing the response from the /interventions endpoint
+
+|member|type|description|
+|------|----|-----------|
+|total|number|The total number of results available from the API for the query. (currently not available)|
+|terms|InterventionResult[]|The results of the query.|
 
 
 
