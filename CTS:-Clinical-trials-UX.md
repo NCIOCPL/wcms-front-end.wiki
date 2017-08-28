@@ -29,9 +29,22 @@ We have implemented our own fetch methods (i.e. CTAPIFacade) to get results back
 
 In order to get to the Adapter "classes" you must call a require method that hangs off the $.fn.select2.amd. As that method is asynchronous, we have to wait for it to finish in order to create our "class" definition.  This also means that we cannot define our classes at transpile time, so that file is Javascript instead of Typescript. Additionally, as it is asynchronous, we can only define our "classes" and initialize select2 for the drug & other treatment controls within the require callback. So this file allows us to both define the Adapter class and initialize an instance of the select2 onto an element that uses our adapter. 
 
+The module exports a single function which takes the following parameters:
+* $selector - a jQuery selector to attach select2 on
+* labelID - the id of the label that will be used to add a aria-labelledby to the autocomplete text box
+* dataFunction - the name of the function that will used for select2 to fetch terms for. 
+
 ### Enhancements
+#### CTSCommonAnalytics
+#### Delighters
+#### FeedbackForm
+#### LiveChat
+#### Trial Check
+
+### Plugins
 
 ### Components
+#### feedback_form
 
 ## Search
 ### Page Classes
