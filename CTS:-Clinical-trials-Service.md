@@ -1,3 +1,4 @@
+The Clinical-Trials Service is located at _src/Scripts/NCI/Services/clinical-trials. (Unit tests at _test/Services/clinical-trials) It is written in TypeScript and is a wrapper around the ClinicalTrials API for use by UX elements.
 
 ## Exported Classes and Interfaces
 ### CTAPIConnection
