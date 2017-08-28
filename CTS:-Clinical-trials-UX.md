@@ -3,7 +3,7 @@ The clinical trials search UX code is located at _src/Scripts/NCI/UX/AppModuleSp
 ## Common
 ### Other
 #### CTAPIFacade
-The CTAPIFacade provides a facade to the Clinical Trials API that offers up methods that are tailored to the business rules of the search forms.
+The CTAPIFacade provides a facade to the Clinical Trials API that offers up methods that are tailored to the business rules of the search forms.  The facade is written as a Typescript class.
 
 The CTAPIFacade constructor takes two parameters:
 * svc: ClinicalTrialsService - an instance of a ClinicalTrialsService
@@ -23,8 +23,16 @@ The CTAPIFacade constructor takes two parameters:
 |searchDrugs|Advanced|Drug/Drug Family|/interventions|
 |searchOtherInterventions|Advanced|Other Treatments|/interventions|
 
+#### select2-intervention-initializer
+We have implemented our own fetch methods (i.e. CTAPIFacade) to get results back from the CTAPI using native promises.  Most of our Select2 controls do not need to fetch data as the user types; however, the Drug & Other interventions do. 
+ Therefore, we cannot use the default AJAX method and therefore must use the Select2 mechanism for implementing data adapters that allow use to create our own ways of fetching data. You can find the base class at https://github.com/select2/select2/blob/master/src/js/select2/data/base.js.
+
+In order to get to the Adapter "classes" you must call a require method that hangs off the $.fn.select2.amd. As that method is asynchronous, we have to wait for it to finish in order to create our "class" definition.  This also means that we cannot define our classes at transpile time, so that file is Javascript instead of Typescript. Additionally, as it is asynchronous, we can only define our "classes" and initialize select2 for the drug & other treatment controls within the require callback. So this file allows us to both define the Adapter class and initialize an instance of the select2 onto an element that uses our adapter. 
+
 ### Enhancements
+
 ### Components
+
 ## Search
 ### Page Classes
 * BaseCTSSearchPage - This is the base class for search pages.  It is primarily responsible for fetching the config.
