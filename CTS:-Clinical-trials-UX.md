@@ -5,13 +5,23 @@ The clinical trials search UX code is located at _src/Scripts/NCI/UX/AppModuleSp
 #### CTAPIFacade
 The CTAPIFacade provides a facade to the Clinical Trials API that offers up methods that are tailored to the business rules of the search forms.
 
-|method|description|
-|------|-----------|
-|getDiseasesForSimpleTypeAhead|Used to power the simple forms type-ahead search.|
-|getMainType|Used to power the Primary Cancer Type selection on the advanced form.|
-|getSubtypes|Used to get subtypes for advanced form.|
-|getStages|Used to get stages on the advanced form.|
-|getFindings|Used to get the findings |
+The CTAPIFacade constructor takes two parameters:
+* svc: ClinicalTrialsService - an instance of a ClinicalTrialsService
+* isDebug: boolean - a flag indicating if the facade should go into debug mode which adds thesaurus codes to the labels of thesaurus coded items. Default is false and this field is optional.
+
+|method|Form|Field|API Endpoint|
+|------|----|-----|-----------|
+|getDiseasesForSimpleTypeAhead|Simple|Cancer Type / Keyword |/diseases|
+|getMainType|Advanced|Primary Type|/diseases|
+|getSubtypes|Advanced|Subtypes|/diseases|
+|getStages|Advanced|Stages|/diseases|
+|getFindings|Advanced|Side Effects...|/diseases|
+|getCountries|Advanced|Location - Country/State/City - Country|/terms|
+|searchHospital|Advanced|Location - Hospital/Institution|/terms|
+|searchTrialInvestigators|Advanced|Trial Investigators|/terms|
+|searchLeadOrg|Advanced|Lead Organizations|/terms|
+|searchDrugs|Advanced|Drug/Drug Family|/interventions|
+|searchOtherInterventions|Advanced|Other Treatments|/interventions|
 
 ### Enhancements
 ### Components
