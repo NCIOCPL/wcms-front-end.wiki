@@ -1,14 +1,13 @@
 
-## Clinical-trials Service
-### Exported Classes and Interfaces
-#### CTAPIConnection
+## Exported Classes and Interfaces
+### CTAPIConnection
 Interface for clinical trials API connections
 
 |method|description|
 |------|-----------|
 |getRequest|Gets a request from the API. An implementing class would handle the actual preparing the web request and handling the response as part of its logic.|
 
-#### ClinicalTrialsService
+### ClinicalTrialsService
 This is the interface for any implementations of a service wrapper around the methods of the CTAPI service.  Currently (8/2017) this only contains those methods needed by the UI and does not have any trial searching methods.
 
 |method|description|
@@ -17,15 +16,15 @@ This is the interface for any implementations of a service wrapper around the me
 |getInterventions|Gets interventions from the /interventions endpoint|
 |getDiseases|Gets diseases from the /diseases endpoint|
 
-#### ClinicalTrialsServiceFactory
+### ClinicalTrialsServiceFactory
 This is a static class that acts as a ClinicalTrialsService locator and is used to get an instance of the service.
 
 |method|description|
 |------|-----------|
 |create|Gets an instance of the version specific, concrete implementation of a ClinicalTrialsService. This defaults to version 1 of the API|
 
-#### Models
-##### TermResult
+### Models
+#### TermResult
 A single result from the /terms endpoint
 
 |member|type|description|
@@ -35,7 +34,7 @@ A single result from the /terms endpoint
 |count|number|The number of occurrences of this term in the trial data|
 |codes|string[]|This is (somewhat) obsolete as terms that had codes that we want have been moved to other endpoints|
  
-##### TermResults
+#### TermResults
 A class representing the response from the /terms endpoint
 
 |member|type|description|
@@ -43,7 +42,7 @@ A class representing the response from the /terms endpoint
 |total|number|The total number of results available from the API for the query. (not all will be returned)|
 |terms|TermResult[]|The results of the query.|
 
-##### DiseaseResult
+#### DiseaseResult
 A single menu item result from the /diseases endpoint
 
 |member|type|description|
@@ -53,7 +52,7 @@ A single menu item result from the /diseases endpoint
 |parentDiseaseID|string|The parent menu item of this concept|
 |menu|string|The menu this item belongs to (Technically, this can be more than one...)|
 
-##### DiseaseResults
+#### DiseaseResults
 A class representing the response from the /diseases endpoint
 
 |member|type|description|
@@ -62,7 +61,7 @@ A class representing the response from the /diseases endpoint
 |terms|DiseaseResult[]|The results of the query.|
 
 
-##### InterventionResult
+#### InterventionResult
 A single result from the /interventions endpoint
 
 |member|type|description|
@@ -73,7 +72,7 @@ A single result from the /interventions endpoint
 |category|string|The "bucket" this intervention fits into (Agent, Agent Category, or Other)|
 |type|string|The intervention_type for this intervention as coded on the trial.|
 
-##### InterventionResults
+#### InterventionResults
 A class representing the response from the /interventions endpoint
 
 |member|type|description|
