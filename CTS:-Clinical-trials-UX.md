@@ -1,7 +1,20 @@
 The clinical trials search UX code is located at _src/Scripts/NCI/UX/AppModuleSpecific/BasicCTS. This code supports the user interface elements and is a mix of legacy JS and new Typescript. 
 
 ## Common
+### Other
+#### CTAPIFacade
+The CTAPIFacade provides a facade to the Clinical Trials API that offers up methods that are tailored to the business rules of the search forms.
 
+|method|description|
+|------|-----------|
+|getDiseasesForSimpleTypeAhead|Used to power the simple forms type-ahead search.|
+|getMainType|Used to power the Primary Cancer Type selection on the advanced form.|
+|getSubtypes|Used to get subtypes for advanced form.|
+|getStages|Used to get stages on the advanced form.|
+|getFindings|Used to get the findings |
+
+### Enhancements
+### Components
 ## Search
 ### Page Classes
 * BaseCTSSearchPage - This is the base class for search pages.  It is primarily responsible for fetching the config.
