@@ -5,7 +5,7 @@ The code is located at /_src/Scripts/NCI/Services/cde-configuration-service.
 ## Classes & files
 ### CDEConfigurationService 
 Interface for retrieving environment-specific JavaScript configuration values.
-********
+
 |method|description|
 |------|-----------|
 |getConfiguration|Gets the runtime configuration options for the current runtime environment (eg. A service URL specific to the lower tiers).|
@@ -20,31 +20,31 @@ Concrete implementation of CDEConfigurationService.
 ### cde-config.d.ts
 Typescript [declaration file](https://www.typescriptlang.org/docs/handbook/declaration-files/introduction.html) for the CDEConfig module. The actual CDEConfig module is an externally defined UMD module.
 
-### model/CDEConfiguration 
+### CDEConfiguration 
 Interface for specifying properties to store configuration options.
 
-Current properties:
-|Property Name|Type|
-|-------------|----|
-|ClinicalTrialsAPIServer|string|
+**Current properties:**
 
+| Property Name | Type |
+| ------------- | ---- |
+| ClinicalTrialsAPIServer | string |
 
-### model/CDEDefaultConfiguration 
+### CDEDefaultConfiguration 
 Class for specifying default values for runtime configuration options.
 
-Current properties:
-|Property Name|Type|Default Value|
-|-------------|----|-------------|
-|ClinicalTrialsAPIServer|string|clinicaltrialsapi-stage.cancer.gov|
+**Current properties:**
 
+| Property Name | Type | Default Value |
+| ------------- | ---- | ------------- |
+| ClinicalTrialsAPIServer | string | clinicaltrialsapi-stage.cancer.gov |
 
-### The cdeConfig.js file
+### cdeConfig.js
 Because cdeConfig.js contains server names (and may eventually contain other non-public values), it is not kept in source control. For now, the file is maintained by the OCPL team and will be provided upon request if it is necessary to update. 
 #### cdeConfig.js example
-<tbd>
+_TBD_
 #### Percussion instructions
-<tbd>
+_TBD_
 
 ## Notes
 #### How to add a new option
-<tbd>
+_TBD_
