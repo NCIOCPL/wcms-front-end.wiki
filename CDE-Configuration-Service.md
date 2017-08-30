@@ -16,8 +16,21 @@ Concrete implementation of CDEConfigurationService.
 |------|-----------|
 |getConfiguration|Checks that the current hostname matches one found in the config, and if so, overrides configuration values for that hostname.|
 
-## model
-### CDEConfiguration 
-### CDEDefaultConfiguration 
+### model/CDEConfiguration 
+Interface for specifying properties to store configuration options.
 
-## cdeConfig.js
+### model/CDEDefaultConfiguration 
+Class for specifying default values for runtime configuration options.
+
+### The cdeConfig.js file
+#### Overview
+Because cdeConfig.js contains server names (and may eventually contain other non-public values), it is not kept in source control. For now, the file is maintained by the OCPL team and will be provided upon request if it is necessary to update. 
+#### cdeConfig.js
+
+#### Percussion instructions
+...
+...
+...
+## Notes
+### How to add a new option
+...
