@@ -10,6 +10,11 @@ Interface for retrieving environment-specific JavaScript configuration values.
 |getConfiguration|Gets the runtime configuration options for the current runtime environment (eg. A service URL specific to the lower tiers).|
 
 ### CDERuntimeConfig
+Concrete implementation of CDEConfigurationService.
+
+|method|description|
+|------|-----------|
+|getConfiguration|Checks that the current hostname matches one found in the config, and if so, overrides configuration values for that hostname.|
 
 ## model
 ### CDEConfiguration 
