@@ -16,6 +16,9 @@ Concrete implementation of CDEConfigurationService.
 |------|-----------|
 |getConfiguration|Checks that the current hostname matches one found in the config, and if so, overrides configuration values for that hostname.|
 
+### cde-config.d.ts
+Typescript [declaration file](https://www.typescriptlang.org/docs/handbook/declaration-files/introduction.html) for the CDEConfig module. The actual CDEConfig module is an externally defined UMD module.
+
 ### model/CDEConfiguration 
 Interface for specifying properties to store configuration options.
 
